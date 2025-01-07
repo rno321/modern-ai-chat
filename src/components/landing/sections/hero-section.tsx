@@ -1,11 +1,29 @@
 'use client';
 
+import { useState } from 'react';
 import { Box, Button, Container, Typography } from '@mui/material';
 import { ChevronRight } from 'lucide-react';
 import { useTheme } from 'next-themes';
+import AuthModal from '@/components/auth/auth-modal';
+import { supabase } from '@/lib/supabase';
+import { useRouter } from 'next/navigation';
 
 export default function HeroSection() {
   const { resolvedTheme } = useTheme();
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  const router = useRouter();
+
+  const handleTryGenerator = async () => {
+    const { data: { session } } = await supabase.auth.getSession();
+    
+    if (session) {
+      // If user is already logged in, redirect to generator
+      router.push('/generator');
+    } else {
+      // If not logged in, show auth modal
+      setShowAuthModal(true);
+    }
+  };
 
   return (
     <Box sx={{ 
@@ -27,12 +45,17 @@ export default function HeroSection() {
           variant="contained"
           size="large"
           endIcon={<ChevronRight />}
-          href="/generator"
+          onClick={handleTryGenerator}
           sx={{ mt: 4, borderRadius: 2 }}
         >
           Try Generator
         </Button>
       </Container>
+
+      <AuthModal 
+        open={showAuthModal} 
+        onClose={() => setShowAuthModal(false)} 
+      />
     </Box>
   );
 }
