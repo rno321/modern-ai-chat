@@ -6,7 +6,7 @@ import { useTheme } from 'next-themes';
 import { useAuth } from '@/contexts/auth-context';
 import UserDropdown from '../auth/user-dropdown';
 import { useState } from 'react';
-import AuthModal from '../auth/auth-modal';
+import { AuthModal } from '../auth/auth-modal';
 import { BrainCog } from 'lucide-react';
 
 export default function LandingHeader() {

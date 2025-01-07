@@ -14,7 +14,14 @@ import {
   Alert,
   InputAdornment,
 } from '@mui/material';
-import { Github, Mail, Google, X, Eye, EyeOff } from 'lucide-react';
+import { 
+  GitHub as GitHubIcon, 
+  Mail as MailIcon, 
+  Google as GoogleIcon, 
+  Close as CloseIcon,
+  Visibility as EyeIcon,
+  VisibilityOff as EyeOffIcon 
+} from '@mui/icons-material';
 import { supabase } from '@/lib/supabase';
 import { useRouter } from 'next/navigation';
 
@@ -23,7 +30,7 @@ interface AuthModalProps {
   onClose: () => void;
 }
 
-export default function AuthModal({ open, onClose }: AuthModalProps) {
+export function AuthModal({ open, onClose }: AuthModalProps) {
   const [isSignUp, setIsSignUp] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -101,8 +108,15 @@ export default function AuthModal({ open, onClose }: AuthModalProps) {
         <Typography variant="h6" component="h2">
           {isSignUp ? 'Create an account' : 'Sign in to your account'}
         </Typography>
-        <IconButton onClick={onClose} size="small">
-          <X size={20} />
+        <IconButton
+          onClick={onClose}
+          sx={{
+            position: 'absolute',
+            right: 8,
+            top: 8,
+          }}
+        >
+          <CloseIcon />
         </IconButton>
       </DialogTitle>
 
@@ -111,7 +125,7 @@ export default function AuthModal({ open, onClose }: AuthModalProps) {
           {/* OAuth Buttons */}
           <Button
             variant="outlined"
-            startIcon={<Github size={20} />}
+            startIcon={<GitHubIcon />}
             fullWidth
             onClick={() => handleOAuthSignIn('github')}
             sx={{ py: 1 }}
@@ -120,7 +134,7 @@ export default function AuthModal({ open, onClose }: AuthModalProps) {
           </Button>
           <Button
             variant="outlined"
-            startIcon={<Google size={20} />}
+            startIcon={<GoogleIcon />}
             fullWidth
             onClick={() => handleOAuthSignIn('google')}
             sx={{ py: 1 }}
@@ -161,10 +175,11 @@ export default function AuthModal({ open, onClose }: AuthModalProps) {
                   endAdornment: (
                     <InputAdornment position="end">
                       <IconButton
+                        aria-label="toggle password visibility"
                         onClick={() => setShowPassword(!showPassword)}
                         edge="end"
                       >
-                        {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                        {showPassword ? <EyeOffIcon /> : <EyeIcon />}
                       </IconButton>
                     </InputAdornment>
                   ),
@@ -206,3 +221,5 @@ export default function AuthModal({ open, onClose }: AuthModalProps) {
     </Dialog>
   );
 }
+
+export default AuthModal;
