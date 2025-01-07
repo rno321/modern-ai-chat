@@ -1,36 +1,28 @@
 'use client';
 
-import { ThemeProvider as NextThemeProvider, useTheme } from 'next-themes'
-import { createTheme, ThemeProvider as MuiThemeProvider } from '@mui/material/styles';
-import { CssBaseline } from '@mui/material';
-import { useState, useEffect } from 'react';
+import { ThemeProvider as NextThemesProvider } from 'next-themes';
+import { ThemeProvider as MUIThemeProvider, createTheme } from '@mui/material/styles';
+import CssBaseline from '@mui/material/CssBaseline';
+import { useEffect, useState } from 'react';
+import { useTheme } from 'next-themes';
 
-function ThemeWrapper({ children }: { children: React.ReactNode }) {
-  const { resolvedTheme } = useTheme();
+export default function ThemeProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const [mounted, setMounted] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const theme = createTheme({
+  // Create MUI themes
+  const lightTheme = createTheme({
     palette: {
-      mode: resolvedTheme as 'light' | 'dark',
+      mode: 'light',
       primary: {
-        main: '#3b82f6',
-        light: '#60a5fa',
-        dark: '#2563eb',
-        ...(resolvedTheme === 'dark' && {
-          main: '#60a5fa',
-        }),
+        main: '#3b82f6', // Blue
       },
       background: {
-        default: resolvedTheme === 'light' ? '#f8fafc' : '#111827',
-        paper: resolvedTheme === 'light' ? '#ffffff' : '#1f2937',
-      },
-      text: {
-        primary: resolvedTheme === 'light' ? '#1f2937' : '#f3f4f6',
-        secondary: resolvedTheme === 'light' ? '#4b5563' : '#9ca3af',
+        default: 'rgb(248, 250, 252)', // Matches CSS variables
+        paper: '#ffffff',
       },
     },
     components: {
@@ -38,42 +30,100 @@ function ThemeWrapper({ children }: { children: React.ReactNode }) {
         styleOverrides: {
           root: {
             textTransform: 'none',
-            borderRadius: 8,
-          },
-        },
-      },
-      MuiTextField: {
-        styleOverrides: {
-          root: {
-            '& .MuiOutlinedInput-root': {
-              borderRadius: 8,
-            },
           },
         },
       },
     },
   });
 
+  const darkTheme = createTheme({
+    palette: {
+      mode: 'dark',
+      primary: {
+        main: '#60a5fa', // Lighter blue for dark mode
+      },
+      background: {
+        default: 'rgb(17, 24, 39)', // Matches CSS variables
+        paper: '#1f2937',
+      },
+    },
+    components: {
+      MuiButton: {
+        styleOverrides: {
+          root: {
+            textTransform: 'none',
+          },
+        },
+      },
+    },
+  });
+
+  // Handle hydration mismatch
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   if (!mounted) {
     return null;
   }
 
   return (
-    <MuiThemeProvider theme={theme}>
-      <CssBaseline />
-      {children}
-    </MuiThemeProvider>
+    <NextThemesProvider
+      attribute="data-theme"
+      defaultTheme="system"
+      enableSystem
+      disableTransitionOnChange
+    >
+      <ColorSchemeScript />
+      <MUIThemeWrapper lightTheme={lightTheme} darkTheme={darkTheme}>
+        {children}
+      </MUIThemeWrapper>
+    </NextThemesProvider>
   );
 }
 
-export default function ThemeProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+// Prevent flash of wrong theme
+function ColorSchemeScript() {
   return (
-    <NextThemeProvider attribute="class" defaultTheme="system" enableSystem>
-      <ThemeWrapper>{children}</ThemeWrapper>
-    </NextThemeProvider>
+    <script
+      dangerouslySetInnerHTML={{
+        __html: `
+          (function() {
+            function getTheme() {
+              const stored = localStorage.getItem('theme');
+              if (stored === 'light' || stored === 'dark') return stored;
+              
+              const system = window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+              return system;
+            }
+            
+            document.documentElement.setAttribute('data-theme', getTheme());
+          })()
+        `,
+      }}
+    />
+  );
+}
+
+// Handle MUI theme switching
+function MUIThemeWrapper({ 
+  children, 
+  lightTheme, 
+  darkTheme 
+}: { 
+  children: React.ReactNode;
+  lightTheme: ReturnType<typeof createTheme>;
+  darkTheme: ReturnType<typeof createTheme>;
+}) {
+  const { resolvedTheme } = useTheme();
+  const theme = resolvedTheme === 'dark' ? darkTheme : lightTheme;
+
+  return (
+    <MUIThemeProvider theme={theme}>
+      <CssBaseline />
+      {children}
+    </MUIThemeProvider>
   );
 }
