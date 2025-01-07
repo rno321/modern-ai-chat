@@ -1,7 +1,7 @@
 'use client';
 
 import { Box, List, ListItem, ListItemButton, ListItemText, Button, Typography, IconButton, Tooltip } from '@mui/material'
-import { MessageSquarePlus, Settings, BrainCog, Trash2, Sun, Moon } from 'lucide-react'
+import { MessageSquarePlus, BrainCog, Trash2, Sun, Moon } from 'lucide-react'
 import { format } from 'date-fns'
 import { Chat } from '@/types/chat'
 import { useChatStore } from '@/store/chat-store'
@@ -43,30 +43,51 @@ export default function ChatSidebar() {
     <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
       {/* Logo Section */}
       <Box 
-        component={Link}
-        href="/"
         sx={{ 
           p: 2, 
           borderBottom: 1, 
           borderColor: 'divider',
           display: 'flex',
           alignItems: 'center',
-          gap: 1,
-          textDecoration: 'none',
-          color: 'inherit',
-          '&:hover': {
-            bgcolor: 'action.hover'
-          }
+          justifyContent: 'space-between',
         }}
       >
-        <BrainCog size={32} color="#3b82f6" />
-        <Typography variant="h6" sx={{ fontWeight: 'bold', color: '#3b82f6' }}>
-          AGENTX
-        </Typography>
+        <Box
+          component={Link}
+          href="/"
+          sx={{ 
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1,
+            textDecoration: 'none',
+            color: 'inherit',
+            '&:hover': {
+              opacity: 0.8
+            }
+          }}
+        >
+          <BrainCog size={32} color="#3b82f6" />
+          <Typography variant="h6" sx={{ fontWeight: 'bold', color: '#3b82f6' }}>
+            AGENTX
+          </Typography>
+        </Box>
+        <Tooltip title={`Switch to ${resolvedTheme === 'dark' ? 'light' : 'dark'} mode`}>
+          <IconButton
+            onClick={toggleTheme}
+            sx={{
+              color: 'text.secondary',
+              '&:hover': {
+                bgcolor: 'action.hover',
+              },
+            }}
+          >
+            {resolvedTheme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+          </IconButton>
+        </Tooltip>
       </Box>
 
       {/* New Chat Button */}
-      <Box sx={{ p: 2 }}>
+      <Box sx={{ p: 2, pt: 3 }}>
         <Button
           variant="contained"
           fullWidth
@@ -142,35 +163,6 @@ export default function ChatSidebar() {
           </ListItem>
         ))}
       </List>
-
-      <Box sx={{ p: 2, mt: 'auto', display: 'flex', gap: 1 }}>
-        <Button
-          fullWidth
-          startIcon={<Settings size={20} />}
-          sx={{
-            justifyContent: 'flex-start',
-            color: 'text.secondary',
-            '&:hover': {
-              bgcolor: 'action.hover',
-            },
-          }}
-        >
-          Settings
-        </Button>
-        <Tooltip title={`Switch to ${resolvedTheme === 'dark' ? 'light' : 'dark'} mode`}>
-          <IconButton
-            onClick={toggleTheme}
-            sx={{
-              color: 'text.secondary',
-              '&:hover': {
-                bgcolor: 'action.hover',
-              },
-            }}
-          >
-            {resolvedTheme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
-          </IconButton>
-        </Tooltip>
-      </Box>
     </Box>
   )
 }
