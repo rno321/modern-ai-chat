@@ -3,7 +3,8 @@
 import { useEffect, useRef } from 'react'
 import { Box, Avatar, Typography, Paper, useTheme } from '@mui/material'
 import { Message } from '@/types/chat'
-import { BrainCog, User } from 'lucide-react'
+import { BrainCog } from 'lucide-react'
+import { useAuth } from '@/contexts/auth-context'
 
 interface ChatMessagesProps {
   messages: Message[]
@@ -11,6 +12,7 @@ interface ChatMessagesProps {
 
 export default function ChatMessages({ messages }: ChatMessagesProps) {
   const theme = useTheme()
+  const { user } = useAuth()
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
   const scrollToBottom = () => {
@@ -55,8 +57,9 @@ export default function ChatMessages({ messages }: ChatMessagesProps) {
               border: message.role === 'user' ? 1 : 0,
               borderColor: 'divider'
             }}
+            src={message.role === 'user' ? user?.user_metadata?.avatar_url : undefined}
           >
-            {message.role === 'assistant' ? <BrainCog size={20} /> : <User size={20} color="#666666" />}
+            {message.role === 'assistant' ? <BrainCog size={20} /> : null}
           </Avatar>
           
           <Paper

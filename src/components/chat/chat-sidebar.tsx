@@ -71,7 +71,7 @@ export default function ChatSidebar() {
         >
           <BrainCog size={32} color="#3b82f6" />
           <Typography variant="h6" sx={{ fontWeight: 'bold', color: '#3b82f6' }}>
-            AGENTX
+            AgentX
           </Typography>
         </Box>
       </Box>
