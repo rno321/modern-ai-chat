@@ -1,10 +1,27 @@
 'use client';
 
-import { AppBar, Box, Toolbar, Typography } from '@mui/material';
-import { BrainCog } from 'lucide-react';
+import { AppBar, Box, Toolbar, Typography, IconButton, Tooltip } from '@mui/material';
+import { BrainCog, Sun, Moon } from 'lucide-react';
 import Link from 'next/link';
+import { useTheme } from 'next-themes';
+import { useEffect, useState } from 'react';
 
 export default function LandingHeader() {
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const toggleTheme = () => {
+    setTheme(resolvedTheme === 'light' ? 'dark' : 'light');
+  };
+
+  if (!mounted) {
+    return null;
+  }
+
   return (
     <AppBar position="static" color="transparent" elevation={0}>
       <Toolbar sx={{ py: 1 }}>
@@ -14,7 +31,7 @@ export default function LandingHeader() {
             AgentX
           </Typography>
         </Box>
-        <Box sx={{ display: 'flex', gap: 4 }}>
+        <Box sx={{ display: 'flex', gap: 4, alignItems: 'center' }}>
           <Link 
             href="/#features" 
             style={{ 
@@ -37,6 +54,19 @@ export default function LandingHeader() {
           >
             Pricing
           </Link>
+          <Tooltip title={`Switch to ${resolvedTheme === 'light' ? 'dark' : 'light'} mode`}>
+            <IconButton 
+              onClick={toggleTheme}
+              size="small"
+              sx={{ ml: 1 }}
+            >
+              {resolvedTheme === 'light' ? (
+                <Moon size={20} />
+              ) : (
+                <Sun size={20} />
+              )}
+            </IconButton>
+          </Tooltip>
         </Box>
       </Toolbar>
     </AppBar>
