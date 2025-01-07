@@ -8,6 +8,7 @@ import { useChatStore } from '@/store/chat-store'
 import { useTheme } from 'next-themes'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import UserDropdown from '../auth/user-dropdown'
 
 export default function ChatSidebar() {
   const { chats, currentChatId, createNewChat, deleteChat, selectChat } = useChatStore()
@@ -44,7 +45,9 @@ export default function ChatSidebar() {
       {/* Logo Section */}
       <Box 
         sx={{ 
-          p: 2, 
+          height: 60,
+          pl: 2,
+          pr: 2,
           borderBottom: 1, 
           borderColor: 'divider',
           display: 'flex',
@@ -71,23 +74,10 @@ export default function ChatSidebar() {
             AGENTX
           </Typography>
         </Box>
-        <Tooltip title={`Switch to ${resolvedTheme === 'dark' ? 'light' : 'dark'} mode`}>
-          <IconButton
-            onClick={toggleTheme}
-            sx={{
-              color: 'text.secondary',
-              '&:hover': {
-                bgcolor: 'action.hover',
-              },
-            }}
-          >
-            {resolvedTheme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
-          </IconButton>
-        </Tooltip>
       </Box>
 
       {/* New Chat Button */}
-      <Box sx={{ p: 2, pt: 3 }}>
+      <Box sx={{ px: 2, pt: 3 }}>
         <Button
           variant="contained"
           fullWidth
@@ -105,7 +95,7 @@ export default function ChatSidebar() {
         </Button>
       </Box>
 
-      <List sx={{ flex: 1, overflow: 'auto', px: 1 }}>
+      <List sx={{ flex: 1, overflow: 'auto', px: 2 }}>
         {chats.map((chat) => (
           <ListItem 
             key={chat.id} 
@@ -163,6 +153,34 @@ export default function ChatSidebar() {
           </ListItem>
         ))}
       </List>
+
+      {/* User Profile Section */}
+      <Box sx={{ 
+        height: 60,
+        pl: 2,
+        pr: 2,
+        borderTop: 1, 
+        borderColor: 'divider',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between'
+      }}>
+        <UserDropdown />
+        <Tooltip title={`Switch to ${resolvedTheme === 'dark' ? 'light' : 'dark'} mode`}>
+          <IconButton
+            onClick={toggleTheme}
+            size="small"
+            sx={{
+              color: 'text.secondary',
+              '&:hover': {
+                bgcolor: 'action.hover',
+              },
+            }}
+          >
+            {resolvedTheme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+          </IconButton>
+        </Tooltip>
+      </Box>
     </Box>
   )
 }

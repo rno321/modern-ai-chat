@@ -32,7 +32,7 @@ export default function ChatMessages({ messages }: ChatMessagesProps) {
         }}
       >
         <Typography variant="body1" color="text.secondary">
-          Start a conversation by typing a message below
+          Please describe your workflow...
         </Typography>
       </Box>
     )
@@ -51,10 +51,12 @@ export default function ChatMessages({ messages }: ChatMessagesProps) {
         >
           <Avatar
             sx={{
-              bgcolor: message.role === 'assistant' ? 'primary.main' : 'secondary.main',
+              bgcolor: message.role === 'assistant' ? 'primary.main' : 'common.white',
+              border: message.role === 'user' ? 1 : 0,
+              borderColor: 'divider'
             }}
           >
-            {message.role === 'assistant' ? <BrainCog size={20} /> : <User size={20} />}
+            {message.role === 'assistant' ? <BrainCog size={20} /> : <User size={20} color="#666666" />}
           </Avatar>
           
           <Paper

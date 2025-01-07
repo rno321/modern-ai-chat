@@ -49,7 +49,7 @@ export default function ChatInput({ onSendMessage, isLoading = false, disabled =
         value={message}
         onChange={(e) => setMessage(e.target.value)}
         onKeyDown={handleKeyPress}
-        placeholder={disabled ? "Select or create a new chat to start" : "Type a message..."}
+        placeholder={disabled ? "i.e. I need an ai discord bot" : "Type a message..."}
         disabled={isLoading || disabled}
         autoFocus
         sx={{
