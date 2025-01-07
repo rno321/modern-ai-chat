@@ -1,10 +1,5 @@
-import ChatLayout from '@/components/chat/chat-layout'
-import ChatInterface from '@/components/chat/chat-interface'
+import LandingPage from '@/components/landing/landing-page'
 
 export default function Home() {
-  return (
-    <ChatLayout>
-      <ChatInterface />
-    </ChatLayout>
-  )
+  return <LandingPage />
 }
