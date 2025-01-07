@@ -9,8 +9,8 @@ import PricingSection from './sections/pricing-section';
 
 const pricingTiers = [
   {
-    title: 'Free',
-    price: '0',
+    title: 'Basic',
+    price: '20',
     description: 'Perfect for trying out our service',
     features: [
       '5 workflows per month',
@@ -22,7 +22,7 @@ const pricingTiers = [
   },
   {
     title: 'Pro',
-    price: '29',
+    price: '40',
     description: 'For power users and small teams',
     features: [
       'Unlimited workflows',
