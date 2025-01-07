@@ -1,7 +1,6 @@
 'use client';
 
 import { Box } from '@mui/material';
-import { useRef } from 'react';
 import LandingHeader from './landing-header';
 import LandingFooter from './landing-footer';
 import HeroSection from './sections/hero-section';
@@ -50,22 +49,12 @@ const pricingTiers = [
 ];
 
 export default function LandingPage() {
-  const featuresRef = useRef<HTMLDivElement>(null);
-  const pricingRef = useRef<HTMLDivElement>(null);
-
-  const scrollToSection = (ref: React.RefObject<HTMLDivElement>) => {
-    ref.current?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: 'background.default' }}>
-      <LandingHeader 
-        onFeatureClick={() => scrollToSection(featuresRef)}
-        onPricingClick={() => scrollToSection(pricingRef)}
-      />
+      <LandingHeader />
       <HeroSection />
-      <FeaturesSection ref={featuresRef} />
-      <PricingSection ref={pricingRef} pricingTiers={pricingTiers} />
+      <FeaturesSection />
+      <PricingSection pricingTiers={pricingTiers} />
       <LandingFooter />
     </Box>
   );

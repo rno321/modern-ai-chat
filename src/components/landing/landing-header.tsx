@@ -1,14 +1,10 @@
 'use client';
 
-import { AppBar, Box, Toolbar, Typography, Link as MuiLink } from '@mui/material';
+import { AppBar, Box, Toolbar, Typography } from '@mui/material';
 import { BrainCog } from 'lucide-react';
+import Link from 'next/link';
 
-interface LandingHeaderProps {
-  onFeatureClick: () => void;
-  onPricingClick: () => void;
-}
-
-export default function LandingHeader({ onFeatureClick, onPricingClick }: LandingHeaderProps) {
+export default function LandingHeader() {
   return (
     <AppBar position="static" color="transparent" elevation={0}>
       <Toolbar sx={{ py: 1 }}>
@@ -19,38 +15,28 @@ export default function LandingHeader({ onFeatureClick, onPricingClick }: Landin
           </Typography>
         </Box>
         <Box sx={{ display: 'flex', gap: 4 }}>
-          <MuiLink 
-            component="button"
-            color="inherit" 
-            underline="none" 
-            sx={{ 
+          <Link 
+            href="/#features" 
+            style={{ 
               fontSize: '1.1rem', 
               fontWeight: 500,
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              '&:hover': { opacity: 0.8 }
+              color: 'inherit',
+              textDecoration: 'none'
             }}
-            onClick={onFeatureClick}
           >
             Features
-          </MuiLink>
-          <MuiLink 
-            component="button"
-            color="inherit" 
-            underline="none" 
-            sx={{ 
+          </Link>
+          <Link 
+            href="/#pricing"
+            style={{ 
               fontSize: '1.1rem', 
               fontWeight: 500,
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              '&:hover': { opacity: 0.8 }
+              color: 'inherit',
+              textDecoration: 'none'
             }}
-            onClick={onPricingClick}
           >
             Pricing
-          </MuiLink>
+          </Link>
         </Box>
       </Toolbar>
     </AppBar>

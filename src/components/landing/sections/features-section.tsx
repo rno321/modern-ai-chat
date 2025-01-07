@@ -2,11 +2,10 @@
 
 import { Box, Container, Typography, Grid, Card, CardContent } from '@mui/material';
 import { Zap, Clock, Code } from 'lucide-react';
-import { forwardRef } from 'react';
 
-const FeaturesSection = forwardRef<HTMLDivElement>((props, ref) => {
+export default function FeaturesSection() {
   return (
-    <Box ref={ref}>
+    <Box id="features">
       <Container sx={{ py: { xs: 4, md: 6 } }} maxWidth="lg">
         <Typography variant="h3" component="h2" textAlign="center" gutterBottom sx={{ fontSize: { xs: '2rem', md: '2.5rem' } }}>
           Why Choose AgentX?
@@ -58,8 +57,4 @@ const FeaturesSection = forwardRef<HTMLDivElement>((props, ref) => {
       </Container>
     </Box>
   );
-});
-
-FeaturesSection.displayName = 'FeaturesSection';
-
-export default FeaturesSection;
+}

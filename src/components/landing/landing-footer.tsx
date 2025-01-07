@@ -1,7 +1,8 @@
 'use client';
 
-import { Box, Container, Grid, Typography, Link as MuiLink } from '@mui/material';
+import { Box, Container, Grid, Typography } from '@mui/material';
 import { BrainCog } from 'lucide-react';
+import Link from 'next/link';
 
 export default function LandingFooter() {
   return (
@@ -31,15 +32,39 @@ export default function LandingFooter() {
               LEGAL
             </Typography>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
-              <MuiLink href="/terms" color="inherit" underline="hover" sx={{ fontSize: '1rem' }}>
+              <Link 
+                href="/terms" 
+                style={{ 
+                  fontSize: '1rem',
+                  color: 'inherit',
+                  textDecoration: 'none',
+                  '&:hover': { textDecoration: 'underline' }
+                }}
+              >
                 Terms of Service
-              </MuiLink>
-              <MuiLink href="/privacy" color="inherit" underline="hover" sx={{ fontSize: '1rem' }}>
+              </Link>
+              <Link 
+                href="/privacy" 
+                style={{ 
+                  fontSize: '1rem',
+                  color: 'inherit',
+                  textDecoration: 'none',
+                  '&:hover': { textDecoration: 'underline' }
+                }}
+              >
                 Privacy Policy
-              </MuiLink>
-              <MuiLink href="/disclaimer" color="inherit" underline="hover" sx={{ fontSize: '1rem' }}>
+              </Link>
+              <Link 
+                href="/disclaimer" 
+                style={{ 
+                  fontSize: '1rem',
+                  color: 'inherit',
+                  textDecoration: 'none',
+                  '&:hover': { textDecoration: 'underline' }
+                }}
+              >
                 Disclaimer
-              </MuiLink>
+              </Link>
             </Box>
           </Grid>
           <Grid item xs={12} md={4}>
@@ -49,9 +74,18 @@ export default function LandingFooter() {
             <Typography paragraph sx={{ fontSize: '1rem', lineHeight: 1.6, mb: 2 }}>
               Have questions or feedback? We'd love to hear from you.
             </Typography>
-            <MuiLink href="mailto:support@agentx.biz" color="primary" sx={{ fontSize: '1rem', fontWeight: 500 }}>
+            <Link 
+              href="mailto:support@agentx.biz"
+              style={{ 
+                fontSize: '1rem',
+                color: '#1976d2',
+                fontWeight: 500,
+                textDecoration: 'none',
+                '&:hover': { textDecoration: 'underline' }
+              }}
+            >
               support@agentx.biz
-            </MuiLink>
+            </Link>
           </Grid>
         </Grid>
         <Typography variant="body2" color="text.secondary" align="center" sx={{ mt: 4, fontSize: '0.9rem' }}>

@@ -1,7 +1,6 @@
 'use client';
 
 import { Box, Button, Container, Grid, Typography, Card, CardContent, CardActions } from '@mui/material';
-import { forwardRef } from 'react';
 
 interface PricingSectionProps {
   pricingTiers: Array<{
@@ -14,9 +13,9 @@ interface PricingSectionProps {
   }>;
 }
 
-const PricingSection = forwardRef<HTMLDivElement, PricingSectionProps>(({ pricingTiers }, ref) => {
+export default function PricingSection({ pricingTiers }: PricingSectionProps) {
   return (
-    <Box ref={ref} sx={{ 
+    <Box id="pricing" sx={{ 
       py: { xs: 4, md: 6 }, 
       bgcolor: 'background.default',
       mt: { xs: -2, md: -4 }
@@ -67,8 +66,4 @@ const PricingSection = forwardRef<HTMLDivElement, PricingSectionProps>(({ pricin
       </Container>
     </Box>
   );
-});
-
-PricingSection.displayName = 'PricingSection';
-
-export default PricingSection;
+}
