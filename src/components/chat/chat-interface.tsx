@@ -1,24 +1,25 @@
 'use client';
 
-import { Box, Paper } from '@mui/material'
+import { Box, Paper, Alert, Snackbar } from '@mui/material'
 import { Message } from '@/types/chat'
 import ChatMessages from './chat-messages'
 import ChatInput from './chat-input'
 import { useChatStore } from '@/store/chat-store'
+import { useState } from 'react'
 
 export default function ChatInterface() {
   const { messages, addMessage, isLoading, setIsLoading, currentChatId } = useChatStore()
+  const [error, setError] = useState<string | null>(null)
 
   const handleSendMessage = async (content: string) => {
-    // Don't send if no chat is selected
     if (!currentChatId) return
 
     // Add user message
     addMessage(content, 'user')
     setIsLoading(true)
+    setError(null)
 
     try {
-      // TODO: Replace with your actual API endpoint
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: {
@@ -28,15 +29,19 @@ export default function ChatInterface() {
       })
 
       if (!response.ok) {
-        throw new Error('Failed to send message')
+        throw new Error('Failed to get response from the model')
       }
 
       const data = await response.json()
+      
+      if (data.error) {
+        throw new Error(data.error)
+      }
+
       addMessage(data.message, 'assistant')
     } catch (error) {
       console.error('Error sending message:', error)
-      // Optionally add an error message to the chat
-      addMessage('Sorry, there was an error processing your message.', 'assistant')
+      setError(error instanceof Error ? error.message : 'An error occurred while processing your message')
     } finally {
       setIsLoading(false)
     }
@@ -76,6 +81,22 @@ export default function ChatInterface() {
           />
         </Box>
       </Paper>
+
+      <Snackbar 
+        open={!!error} 
+        autoHideDuration={6000} 
+        onClose={() => setError(null)}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+      >
+        <Alert 
+          onClose={() => setError(null)} 
+          severity="error" 
+          variant="filled"
+          sx={{ width: '100%' }}
+        >
+          {error}
+        </Alert>
+      </Snackbar>
     </Box>
   )
 }
