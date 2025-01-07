@@ -1,11 +1,12 @@
+import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
-import { ThemeRegistry } from '@/components/theme-provider'
+import ThemeProvider from '@/components/theme-provider'
 
 const inter = Inter({ subsets: ['latin'] })
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Modern AI Chat',
-  description: 'A modern AI chatbot powered by Anthropic AI',
+  description: 'A modern chat interface for AI interactions',
 }
 
 export default function RootLayout({
@@ -16,7 +17,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <ThemeRegistry>{children}</ThemeRegistry>
+        <ThemeProvider>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   )

@@ -1,13 +1,21 @@
 'use client';
 
-import { Box, List, ListItem, ListItemButton, ListItemText, Button, Typography, IconButton } from '@mui/material'
-import { MessageSquarePlus, Settings, BrainCog, Trash2 } from 'lucide-react'
+import { Box, List, ListItem, ListItemButton, ListItemText, Button, Typography, IconButton, Tooltip } from '@mui/material'
+import { MessageSquarePlus, Settings, BrainCog, Trash2, Sun, Moon } from 'lucide-react'
 import { format } from 'date-fns'
 import { Chat } from '@/types/chat'
 import { useChatStore } from '@/store/chat-store'
+import { useTheme } from 'next-themes'
+import { useEffect, useState } from 'react'
 
 export default function ChatSidebar() {
   const { chats, currentChatId, createNewChat, deleteChat, selectChat } = useChatStore()
+  const { resolvedTheme, setTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const handleNewChat = () => {
     createNewChat()
@@ -20,6 +28,14 @@ export default function ChatSidebar() {
 
   const handleSelectChat = (chatId: string) => {
     selectChat(chatId)
+  }
+
+  const toggleTheme = () => {
+    setTheme(resolvedTheme === 'light' ? 'dark' : 'light')
+  }
+
+  if (!mounted) {
+    return null
   }
 
   return (
@@ -117,7 +133,7 @@ export default function ChatSidebar() {
         ))}
       </List>
 
-      <Box sx={{ p: 2, mt: 'auto' }}>
+      <Box sx={{ p: 2, mt: 'auto', display: 'flex', gap: 1 }}>
         <Button
           fullWidth
           startIcon={<Settings size={20} />}
@@ -131,6 +147,19 @@ export default function ChatSidebar() {
         >
           Settings
         </Button>
+        <Tooltip title={`Switch to ${resolvedTheme === 'dark' ? 'light' : 'dark'} mode`}>
+          <IconButton
+            onClick={toggleTheme}
+            sx={{
+              color: 'text.secondary',
+              '&:hover': {
+                bgcolor: 'action.hover',
+              },
+            }}
+          >
+            {resolvedTheme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+          </IconButton>
+        </Tooltip>
       </Box>
     </Box>
   )
