@@ -6,6 +6,7 @@ import ChatMessages from './chat-messages'
 import ChatInput from './chat-input'
 import { useChatStore } from '@/store/chat-store'
 import { useState } from 'react'
+import { chatApi } from '@/lib/api'
 
 export default function ChatInterface() {
   const { messages, addMessage, isLoading, setIsLoading, currentChatId } = useChatStore()
@@ -20,19 +21,7 @@ export default function ChatInterface() {
     setError(null)
 
     try {
-      const response = await fetch('/api/chat', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ message: content }),
-      })
-
-      if (!response.ok) {
-        throw new Error('Failed to get response from the model')
-      }
-
-      const data = await response.json()
+      const data = await chatApi.sendMessage(content)
       
       if (data.error) {
         throw new Error(data.error)
