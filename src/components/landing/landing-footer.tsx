@@ -36,7 +36,6 @@ export default function LandingFooter() {
                 href="/terms" 
                 style={{ 
                   fontSize: '1rem',
-                  color: 'inherit',
                   textDecoration: 'none'
                 }}
               >
@@ -46,7 +45,6 @@ export default function LandingFooter() {
                 href="/privacy" 
                 style={{ 
                   fontSize: '1rem',
-                  color: 'inherit',
                   textDecoration: 'none'
                 }}
               >
@@ -56,7 +54,6 @@ export default function LandingFooter() {
                 href="/disclaimer" 
                 style={{ 
                   fontSize: '1rem',
-                  color: 'inherit',
                   textDecoration: 'none'
                 }}
               >
@@ -84,8 +81,37 @@ export default function LandingFooter() {
             </Link>
           </Grid>
         </Grid>
-        <Typography variant="body2" color="text.secondary" align="center" sx={{ mt: 4, fontSize: '0.9rem' }}>
-          Made with ❤️ for the n8n community
+        <Typography 
+          variant="body2" 
+          color="text.secondary" 
+          align="center" 
+          sx={{ 
+            mt: 4, 
+            fontSize: '0.9rem',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 0.5,
+            '& .heart': {
+              color: '#e11d48',
+              display: 'inline-flex',
+            },
+          }}
+        >
+          Made with <span className="heart">❤️</span> for the{' '}
+          <Link 
+            href="https://n8n.io" 
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ 
+              textDecoration: 'none',
+              fontWeight: 500,
+              color: '#3b82f6'
+            }}
+          >
+            n8n
+          </Link>{' '}
+          community
         </Typography>
       </Container>
     </Box>
