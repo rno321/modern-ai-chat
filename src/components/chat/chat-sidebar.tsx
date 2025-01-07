@@ -7,6 +7,7 @@ import { Chat } from '@/types/chat'
 import { useChatStore } from '@/store/chat-store'
 import { useTheme } from 'next-themes'
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 
 export default function ChatSidebar() {
   const { chats, currentChatId, createNewChat, deleteChat, selectChat } = useChatStore()
@@ -41,14 +42,23 @@ export default function ChatSidebar() {
   return (
     <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
       {/* Logo Section */}
-      <Box sx={{ 
-        p: 2, 
-        borderBottom: 1, 
-        borderColor: 'divider',
-        display: 'flex',
-        alignItems: 'center',
-        gap: 1
-      }}>
+      <Box 
+        component={Link}
+        href="/"
+        sx={{ 
+          p: 2, 
+          borderBottom: 1, 
+          borderColor: 'divider',
+          display: 'flex',
+          alignItems: 'center',
+          gap: 1,
+          textDecoration: 'none',
+          color: 'inherit',
+          '&:hover': {
+            bgcolor: 'action.hover'
+          }
+        }}
+      >
         <BrainCog size={32} color="#3b82f6" />
         <Typography variant="h6" sx={{ fontWeight: 'bold', color: '#3b82f6' }}>
           AGENTX
