@@ -1,13 +1,26 @@
 'use client';
 
-import { Box, List, ListItem, ListItemButton, ListItemText, Button, Typography } from '@mui/material'
-import { MessageSquarePlus, Settings, BrainCog } from 'lucide-react'
+import { Box, List, ListItem, ListItemButton, ListItemText, Button, Typography, IconButton } from '@mui/material'
+import { MessageSquarePlus, Settings, BrainCog, Trash2 } from 'lucide-react'
 import { format } from 'date-fns'
 import { Chat } from '@/types/chat'
+import { useChatStore } from '@/store/chat-store'
 
 export default function ChatSidebar() {
-  // TODO: Replace with actual chat history from Zustand store
-  const chats: Chat[] = []
+  const { chats, currentChatId, createNewChat, deleteChat, selectChat } = useChatStore()
+
+  const handleNewChat = () => {
+    createNewChat()
+  }
+
+  const handleDeleteChat = (chatId: string, event: React.MouseEvent) => {
+    event.stopPropagation()
+    deleteChat(chatId)
+  }
+
+  const handleSelectChat = (chatId: string) => {
+    selectChat(chatId)
+  }
 
   return (
     <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
@@ -32,6 +45,7 @@ export default function ChatSidebar() {
           variant="contained"
           fullWidth
           startIcon={<MessageSquarePlus />}
+          onClick={handleNewChat}
           sx={{
             bgcolor: 'rgba(59, 130, 246, 0.1)',
             color: 'primary.main',
@@ -46,9 +60,35 @@ export default function ChatSidebar() {
 
       <List sx={{ flex: 1, overflow: 'auto', px: 1 }}>
         {chats.map((chat) => (
-          <ListItem key={chat.id} disablePadding>
+          <ListItem 
+            key={chat.id} 
+            disablePadding
+            secondaryAction={
+              <IconButton 
+                edge="end" 
+                size="small"
+                onClick={(e) => handleDeleteChat(chat.id, e)}
+                sx={{ 
+                  opacity: 0,
+                  transition: 'opacity 0.2s',
+                  color: 'text.secondary',
+                  '&:hover': {
+                    color: 'error.main',
+                  }
+                }}
+              >
+                <Trash2 size={18} />
+              </IconButton>
+            }
+            sx={{
+              '&:hover .MuiIconButton-root': {
+                opacity: 1,
+              },
+            }}
+          >
             <ListItemButton
-              selected={false}
+              selected={chat.id === currentChatId}
+              onClick={() => handleSelectChat(chat.id)}
               sx={{
                 borderRadius: 1,
                 mb: 0.5,

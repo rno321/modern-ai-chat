@@ -7,19 +7,22 @@ import SendIcon from '@mui/icons-material/Send'
 interface ChatInputProps {
   onSendMessage: (content: string) => void
   isLoading?: boolean
+  disabled?: boolean
 }
 
-export default function ChatInput({ onSendMessage, isLoading = false }: ChatInputProps) {
+export default function ChatInput({ onSendMessage, isLoading = false, disabled = false }: ChatInputProps) {
   const [message, setMessage] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
 
   // Keep focus after component updates
   useEffect(() => {
-    inputRef.current?.focus()
-  }, [isLoading]) // Re-focus after loading state changes
+    if (!disabled) {
+      inputRef.current?.focus()
+    }
+  }, [isLoading, disabled]) // Re-focus after loading state changes or when enabled
 
   const handleSend = () => {
-    if (message.trim() && !isLoading) {
+    if (message.trim() && !isLoading && !disabled) {
       onSendMessage(message.trim())
       setMessage('')
       // Ensure focus is maintained after sending
@@ -30,7 +33,7 @@ export default function ChatInput({ onSendMessage, isLoading = false }: ChatInpu
   }
 
   const handleKeyPress = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === 'Enter' && !e.shiftKey && !isLoading) {
+    if (e.key === 'Enter' && !e.shiftKey && !isLoading && !disabled) {
       e.preventDefault()
       handleSend()
     }
@@ -46,8 +49,8 @@ export default function ChatInput({ onSendMessage, isLoading = false }: ChatInpu
         value={message}
         onChange={(e) => setMessage(e.target.value)}
         onKeyDown={handleKeyPress}
-        placeholder="Type a message..."
-        disabled={isLoading}
+        placeholder={disabled ? "Select or create a new chat to start" : "Type a message..."}
+        disabled={isLoading || disabled}
         autoFocus
         sx={{
           '& .MuiOutlinedInput-root': {
@@ -57,7 +60,7 @@ export default function ChatInput({ onSendMessage, isLoading = false }: ChatInpu
       />
       <IconButton 
         onClick={handleSend} 
-        disabled={!message.trim() || isLoading}
+        disabled={!message.trim() || isLoading || disabled}
         color="primary"
         sx={{ alignSelf: 'flex-end' }}
       >

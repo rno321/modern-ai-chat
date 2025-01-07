@@ -7,9 +7,12 @@ import ChatInput from './chat-input'
 import { useChatStore } from '@/store/chat-store'
 
 export default function ChatInterface() {
-  const { messages, addMessage, isLoading, setIsLoading } = useChatStore()
+  const { messages, addMessage, isLoading, setIsLoading, currentChatId } = useChatStore()
 
   const handleSendMessage = async (content: string) => {
+    // Don't send if no chat is selected
+    if (!currentChatId) return
+
     // Add user message
     addMessage(content, 'user')
     setIsLoading(true)
@@ -66,7 +69,11 @@ export default function ChatInterface() {
         </Box>
         
         <Box sx={{ p: 2, borderTop: '1px solid', borderColor: 'divider' }}>
-          <ChatInput onSendMessage={handleSendMessage} isLoading={isLoading} />
+          <ChatInput 
+            onSendMessage={handleSendMessage} 
+            isLoading={isLoading}
+            disabled={!currentChatId}
+          />
         </Box>
       </Paper>
     </Box>
