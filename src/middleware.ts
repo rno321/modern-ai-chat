@@ -3,7 +3,11 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 export async function middleware(request: NextRequest) {
-  const response = NextResponse.next();
+  let response = NextResponse.next({
+    request: {
+      headers: request.headers,
+    },
+  });
 
   // Create Supabase client
   const supabase = createServerClient(
@@ -15,6 +19,10 @@ export async function middleware(request: NextRequest) {
           return request.cookies.get(name)?.value;
         },
         set(name: string, value: string, options: any) {
+          // If we're on a secure connection, ensure the cookie is secure
+          if (request.url.startsWith('https://')) {
+            options.secure = true;
+          }
           response.cookies.set({
             name,
             value,
@@ -33,16 +41,18 @@ export async function middleware(request: NextRequest) {
   );
 
   // Refresh session if expired
-  await supabase.auth.getSession();
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
 
-  // Optional: Protect routes that require authentication
+  // Protect routes that require authentication
   if (request.nextUrl.pathname.startsWith('/generator')) {
-    const {
-      data: { session },
-    } = await supabase.auth.getSession();
-
     if (!session) {
-      return NextResponse.redirect(new URL('/', request.url));
+      // Store the original URL in the returnTo parameter
+      const returnTo = request.nextUrl.pathname + request.nextUrl.search;
+      const redirectUrl = new URL('/', request.url);
+      redirectUrl.searchParams.set('returnTo', returnTo);
+      return NextResponse.redirect(redirectUrl);
     }
   }
 
@@ -57,7 +67,8 @@ export const config = {
      * - _next/image (image optimization files)
      * - favicon.ico (favicon file)
      * - public folder
+     * - auth callback routes
      */
-    '/((?!_next/static|_next/image|favicon.ico|public/).*)',
+    '/((?!_next/static|_next/image|favicon.ico|public|auth/callback).*)',
   ],
 };

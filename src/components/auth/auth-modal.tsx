@@ -24,6 +24,7 @@ import {
 } from '@mui/icons-material';
 import { supabase } from '@/lib/supabase';
 import { useRouter } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 
 interface AuthModalProps {
   open: boolean;
@@ -38,6 +39,8 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const searchParams = useSearchParams()
+  const returnTo = searchParams.get('returnTo') || '/generator';
 
   const handleEmailAuth = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,7 +53,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
           email,
           password,
           options: {
-            emailRedirectTo: `${window.location.origin}/auth/callback`,
+            emailRedirectTo: `${window.location.origin}/auth/callback?returnTo=${returnTo}`,
           },
         });
         if (error) throw error;
@@ -62,7 +65,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
           password,
         });
         if (error) throw error;
-        router.push('/generator');
+        router.push(returnTo);
         onClose();
       }
     } catch (error) {
@@ -79,8 +82,8 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
         provider,
         options: {
           redirectTo: provider === 'github' 
-            ? process.env.NEXT_PUBLIC_GITHUB_CALLBACK_URL 
-            : process.env.NEXT_PUBLIC_GOOGLE_CALLBACK_URL,
+            ? `${window.location.origin}/auth/callback?returnTo=${returnTo}` 
+            : `${window.location.origin}/auth/callback?returnTo=${returnTo}`,
         },
       });
       if (error) throw error;

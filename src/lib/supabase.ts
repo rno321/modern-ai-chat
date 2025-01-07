@@ -7,41 +7,20 @@ if (!supabaseUrl || !supabaseAnonKey) {
   throw new Error('Missing Supabase environment variables');
 }
 
-// Session duration: 2 hours
-const SESSION_EXPIRY = 2 * 60 * 60; // 2 hours in seconds
-
 export const supabase = createBrowserClient(supabaseUrl, supabaseAnonKey, {
   auth: {
-    persistSession: true,
-    storageKey: 'supabase.auth.token',
-    storage: {
-      getItem: (key) => {
-        try {
-          const value = localStorage.getItem(key);
-          return value ? JSON.parse(value) : null;
-        } catch {
-          return null;
-        }
-      },
-      setItem: (key, value) => {
-        try {
-          localStorage.setItem(key, JSON.stringify(value));
-        } catch {}
-      },
-      removeItem: (key) => {
-        try {
-          localStorage.removeItem(key);
-        } catch {}
-      },
-    },
+    flowType: 'pkce',
     autoRefreshToken: true,
     detectSessionInUrl: true,
-    flowType: 'pkce',
-    debug: process.env.NODE_ENV === 'development',
+    persistSession: true,
+    // Use default browser storage
+    storage: typeof window !== 'undefined' ? window.localStorage : undefined,
     cookieOptions: {
-      secure: process.env.NODE_ENV === 'production',
+      name: 'sb-session',
+      path: '/',
       sameSite: 'lax',
-      maxAge: SESSION_EXPIRY,
+      secure: process.env.NODE_ENV === 'production',
+      maxAge: 60 * 60 * 24 * 7, // 7 days
     },
   },
 });
