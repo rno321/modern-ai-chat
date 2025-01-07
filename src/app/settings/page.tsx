@@ -55,7 +55,7 @@ export default function SettingsPage() {
         ]}
       />
 
-      <Container maxWidth="lg" sx={{ py: 4 }}>
+      <Container maxWidth="md" sx={{ py: 4 }}>
         {message && (
           <Alert 
             severity={message.type} 
@@ -66,7 +66,11 @@ export default function SettingsPage() {
           </Alert>
         )}
 
-        <Card>
+        <Card sx={{ 
+          bgcolor: 'background.paper',
+          borderRadius: 2,
+          boxShadow: (theme) => theme.shadows[1]
+        }}>
           <CardContent>
             <Typography variant="h6" gutterBottom>
               Notifications

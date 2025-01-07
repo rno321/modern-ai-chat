@@ -119,8 +119,13 @@ export default function ProfilePage() {
         ]}
       />
 
-      <Container maxWidth="lg" sx={{ py: 4 }}>
-        <Card>
+      <Container maxWidth="md" sx={{ py: 4 }}>
+        <Card sx={{ 
+          mt: 4,
+          bgcolor: 'background.paper',
+          borderRadius: 2,
+          boxShadow: (theme) => theme.shadows[1]
+        }}>
           <CardContent sx={{ p: 4 }}>
             <Box component="form" onSubmit={handleUpdateProfile} sx={{ maxWidth: 'sm' }}>
               <Box sx={{ mb: 4, display: 'flex', alignItems: 'center', gap: 2 }}>

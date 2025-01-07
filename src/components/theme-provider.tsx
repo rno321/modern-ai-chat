@@ -21,7 +21,7 @@ export default function ThemeProvider({
         main: '#3b82f6', // Blue
       },
       background: {
-        default: 'rgb(248, 250, 252)', // Matches CSS variables
+        default: '#ffffff',
         paper: '#ffffff',
       },
     },
@@ -40,11 +40,11 @@ export default function ThemeProvider({
     palette: {
       mode: 'dark',
       primary: {
-        main: '#60a5fa', // Lighter blue for dark mode
+        main: '#60a5fa', // Lighter blue
       },
       background: {
-        default: 'rgb(17, 24, 39)', // Matches CSS variables
-        paper: '#1f2937',
+        default: '#0f172a', // Deep blue
+        paper: '#1e293b', // Slate blue
       },
     },
     components: {
