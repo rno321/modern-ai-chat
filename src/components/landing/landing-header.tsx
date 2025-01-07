@@ -1,12 +1,13 @@
 'use client';
 
-import { AppBar, Box, Button, Container, Toolbar } from '@mui/material';
+import { AppBar, Box, Button, Container, Toolbar, Typography } from '@mui/material';
 import Link from 'next/link';
 import { useTheme } from 'next-themes';
 import { useAuth } from '@/contexts/auth-context';
 import UserDropdown from '../auth/user-dropdown';
 import { useState } from 'react';
 import AuthModal from '../auth/auth-modal';
+import { BrainCog } from 'lucide-react';
 
 export default function LandingHeader() {
   const { resolvedTheme } = useTheme();
@@ -25,13 +26,13 @@ export default function LandingHeader() {
     >
       <Container maxWidth="lg">
         <Toolbar disableGutters sx={{ justifyContent: 'space-between' }}>
-          <Link href="/" style={{ textDecoration: 'none', color: 'inherit' }}>
-            <Box
-              component="img"
-              src={resolvedTheme === 'light' ? '/logo-light.svg' : '/logo-dark.svg'}
-              alt="Logo"
-              sx={{ height: 32 }}
-            />
+          <Link href="/" style={{ textDecoration: 'none', color: 'inherit', display: 'flex', alignItems: 'center' }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+              <BrainCog size={32} color={resolvedTheme === 'light' ? '#3b82f6' : '#60a5fa'} />
+              <Typography variant="h6" component="span" sx={{ fontWeight: 'bold', color: resolvedTheme === 'light' ? '#3b82f6' : '#60a5fa' }}>
+                AgentX
+              </Typography>
+            </Box>
           </Link>
 
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
