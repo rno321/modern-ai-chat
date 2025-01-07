@@ -37,8 +37,7 @@ export default function LandingFooter() {
                 style={{ 
                   fontSize: '1rem',
                   color: 'inherit',
-                  textDecoration: 'none',
-                  '&:hover': { textDecoration: 'underline' }
+                  textDecoration: 'none'
                 }}
               >
                 Terms of Service
@@ -48,8 +47,7 @@ export default function LandingFooter() {
                 style={{ 
                   fontSize: '1rem',
                   color: 'inherit',
-                  textDecoration: 'none',
-                  '&:hover': { textDecoration: 'underline' }
+                  textDecoration: 'none'
                 }}
               >
                 Privacy Policy
@@ -59,8 +57,7 @@ export default function LandingFooter() {
                 style={{ 
                   fontSize: '1rem',
                   color: 'inherit',
-                  textDecoration: 'none',
-                  '&:hover': { textDecoration: 'underline' }
+                  textDecoration: 'none'
                 }}
               >
                 Disclaimer
@@ -80,8 +77,7 @@ export default function LandingFooter() {
                 fontSize: '1rem',
                 color: '#1976d2',
                 fontWeight: 500,
-                textDecoration: 'none',
-                '&:hover': { textDecoration: 'underline' }
+                textDecoration: 'none'
               }}
             >
               support@agentx.biz
