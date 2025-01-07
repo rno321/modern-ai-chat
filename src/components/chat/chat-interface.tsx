@@ -61,7 +61,7 @@ export default function ChatInterface() {
           borderColor: 'divider',
         }}
       >
-        <Box sx={{ flex: 1, overflow: 'auto', p: 2 }}>
+        <Box sx={{ flex: 1, overflow: 'auto', p: 2, scrollBehavior: 'smooth' }}>
           <ChatMessages messages={messages} />
         </Box>
         

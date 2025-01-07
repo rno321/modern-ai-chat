@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { Box, TextField, IconButton, CircularProgress } from '@mui/material'
 import SendIcon from '@mui/icons-material/Send'
 
@@ -11,11 +11,21 @@ interface ChatInputProps {
 
 export default function ChatInput({ onSendMessage, isLoading = false }: ChatInputProps) {
   const [message, setMessage] = useState('')
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  // Keep focus after component updates
+  useEffect(() => {
+    inputRef.current?.focus()
+  }, [isLoading]) // Re-focus after loading state changes
 
   const handleSend = () => {
     if (message.trim() && !isLoading) {
       onSendMessage(message.trim())
       setMessage('')
+      // Ensure focus is maintained after sending
+      setTimeout(() => {
+        inputRef.current?.focus()
+      }, 0)
     }
   }
 
@@ -29,6 +39,7 @@ export default function ChatInput({ onSendMessage, isLoading = false }: ChatInpu
   return (
     <Box sx={{ display: 'flex', gap: 1 }}>
       <TextField
+        inputRef={inputRef}
         fullWidth
         multiline
         maxRows={4}
@@ -37,6 +48,7 @@ export default function ChatInput({ onSendMessage, isLoading = false }: ChatInpu
         onKeyDown={handleKeyPress}
         placeholder="Type a message..."
         disabled={isLoading}
+        autoFocus
         sx={{
           '& .MuiOutlinedInput-root': {
             borderRadius: 2,

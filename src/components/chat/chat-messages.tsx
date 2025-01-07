@@ -1,6 +1,7 @@
 'use client';
 
-import { Box, Avatar, Typography, Paper } from '@mui/material'
+import { useEffect, useRef } from 'react'
+import { Box, Avatar, Typography, Paper, useTheme } from '@mui/material'
 import { Message } from '@/types/chat'
 import { Bot, User } from 'lucide-react'
 
@@ -9,6 +10,17 @@ interface ChatMessagesProps {
 }
 
 export default function ChatMessages({ messages }: ChatMessagesProps) {
+  const theme = useTheme()
+  const messagesEndRef = useRef<HTMLDivElement>(null)
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  useEffect(() => {
+    scrollToBottom()
+  }, [messages])
+
   if (messages.length === 0) {
     return (
       <Box
@@ -50,16 +62,26 @@ export default function ChatMessages({ messages }: ChatMessagesProps) {
             sx={{
               p: 2,
               maxWidth: '80%',
-              bgcolor: message.role === 'assistant' ? 'primary.light' : 'secondary.light',
+              bgcolor: theme.palette.mode === 'dark' 
+                ? message.role === 'assistant' ? 'grey.900' : 'primary.900'
+                : message.role === 'assistant' ? 'grey.100' : 'primary.50',
               borderRadius: 2,
+              color: theme.palette.mode === 'dark' ? 'common.white' : 'text.primary',
             }}
           >
-            <Typography variant="body1" sx={{ whiteSpace: 'pre-wrap' }}>
+            <Typography 
+              variant="body1" 
+              sx={{ 
+                whiteSpace: 'pre-wrap',
+                color: 'inherit'
+              }}
+            >
               {message.content}
             </Typography>
           </Paper>
         </Box>
       ))}
+      <div ref={messagesEndRef} />
     </Box>
   )
 }
