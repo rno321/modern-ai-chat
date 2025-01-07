@@ -1,7 +1,7 @@
 'use client';
 
 import { Box, List, ListItem, ListItemButton, ListItemText, Button, Typography } from '@mui/material'
-import { MessageSquarePlus, Settings } from 'lucide-react'
+import { MessageSquarePlus, Settings, BrainCog } from 'lucide-react'
 import { format } from 'date-fns'
 import { Chat } from '@/types/chat'
 
@@ -11,12 +11,34 @@ export default function ChatSidebar() {
 
   return (
     <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-      <Box sx={{ p: 2, borderBottom: 1, borderColor: 'divider' }}>
+      {/* Logo Section */}
+      <Box sx={{ 
+        p: 2, 
+        borderBottom: 1, 
+        borderColor: 'divider',
+        display: 'flex',
+        alignItems: 'center',
+        gap: 1
+      }}>
+        <BrainCog size={32} color="#3b82f6" />
+        <Typography variant="h6" sx={{ fontWeight: 'bold', color: '#3b82f6' }}>
+          AGENTX
+        </Typography>
+      </Box>
+
+      {/* New Chat Button */}
+      <Box sx={{ p: 2 }}>
         <Button
           variant="contained"
           fullWidth
           startIcon={<MessageSquarePlus />}
-          sx={{ mb: 1 }}
+          sx={{
+            bgcolor: 'rgba(59, 130, 246, 0.1)',
+            color: 'primary.main',
+            '&:hover': {
+              bgcolor: 'rgba(59, 130, 246, 0.2)',
+            }
+          }}
         >
           New Chat
         </Button>
@@ -55,12 +77,17 @@ export default function ChatSidebar() {
         ))}
       </List>
 
-      <Box sx={{ p: 2, borderTop: 1, borderColor: 'divider' }}>
+      <Box sx={{ p: 2, mt: 'auto' }}>
         <Button
-          variant="text"
           fullWidth
           startIcon={<Settings size={20} />}
-          sx={{ justifyContent: 'flex-start' }}
+          sx={{
+            justifyContent: 'flex-start',
+            color: 'text.secondary',
+            '&:hover': {
+              bgcolor: 'action.hover',
+            },
+          }}
         >
           Settings
         </Button>

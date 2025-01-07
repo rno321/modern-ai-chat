@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { Box, Avatar, Typography, Paper, useTheme } from '@mui/material'
 import { Message } from '@/types/chat'
-import { Bot, User } from 'lucide-react'
+import { BrainCog, User } from 'lucide-react'
 
 interface ChatMessagesProps {
   messages: Message[]
@@ -54,7 +54,7 @@ export default function ChatMessages({ messages }: ChatMessagesProps) {
               bgcolor: message.role === 'assistant' ? 'primary.main' : 'secondary.main',
             }}
           >
-            {message.role === 'assistant' ? <Bot size={20} /> : <User size={20} />}
+            {message.role === 'assistant' ? <BrainCog size={20} /> : <User size={20} />}
           </Avatar>
           
           <Paper
