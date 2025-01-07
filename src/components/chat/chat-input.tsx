@@ -1,25 +1,26 @@
 'use client'
 
-import { useState, KeyboardEvent } from 'react'
-import { Box, TextField, IconButton } from '@mui/material'
-import { Send } from 'lucide-react'
+import { useState } from 'react'
+import { Box, TextField, IconButton, CircularProgress } from '@mui/material'
+import SendIcon from '@mui/icons-material/Send'
 
 interface ChatInputProps {
   onSendMessage: (content: string) => void
+  isLoading?: boolean
 }
 
-export default function ChatInput({ onSendMessage }: ChatInputProps) {
+export default function ChatInput({ onSendMessage, isLoading = false }: ChatInputProps) {
   const [message, setMessage] = useState('')
 
   const handleSend = () => {
-    if (message.trim()) {
+    if (message.trim() && !isLoading) {
       onSendMessage(message.trim())
       setMessage('')
     }
   }
 
-  const handleKeyPress = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+  const handleKeyPress = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey && !isLoading) {
       e.preventDefault()
       handleSend()
     }
@@ -35,30 +36,20 @@ export default function ChatInput({ onSendMessage }: ChatInputProps) {
         onChange={(e) => setMessage(e.target.value)}
         onKeyDown={handleKeyPress}
         placeholder="Type a message..."
+        disabled={isLoading}
         sx={{
           '& .MuiOutlinedInput-root': {
             borderRadius: 2,
           },
         }}
       />
-      <IconButton
+      <IconButton 
+        onClick={handleSend} 
+        disabled={!message.trim() || isLoading}
         color="primary"
-        onClick={handleSend}
-        disabled={!message.trim()}
-        sx={{
-          alignSelf: 'flex-end',
-          bgcolor: 'primary.main',
-          color: 'primary.contrastText',
-          '&:hover': {
-            bgcolor: 'primary.dark',
-          },
-          '&.Mui-disabled': {
-            bgcolor: 'action.disabledBackground',
-            color: 'action.disabled',
-          },
-        }}
+        sx={{ alignSelf: 'flex-end' }}
       >
-        <Send size={20} />
+        {isLoading ? <CircularProgress size={24} /> : <SendIcon />}
       </IconButton>
     </Box>
   )

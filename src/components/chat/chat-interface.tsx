@@ -4,14 +4,39 @@ import { Box, Paper } from '@mui/material'
 import { Message } from '@/types/chat'
 import ChatMessages from './chat-messages'
 import ChatInput from './chat-input'
+import { useChatStore } from '@/store/chat-store'
 
 export default function ChatInterface() {
-  // TODO: Replace with actual messages from Zustand store
-  const messages: Message[] = []
+  const { messages, addMessage, isLoading, setIsLoading } = useChatStore()
 
   const handleSendMessage = async (content: string) => {
-    // TODO: Implement message sending logic with Anthropic AI
-    console.log('Sending message:', content)
+    // Add user message
+    addMessage(content, 'user')
+    setIsLoading(true)
+
+    try {
+      // TODO: Replace with your actual API endpoint
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ message: content }),
+      })
+
+      if (!response.ok) {
+        throw new Error('Failed to send message')
+      }
+
+      const data = await response.json()
+      addMessage(data.message, 'assistant')
+    } catch (error) {
+      console.error('Error sending message:', error)
+      // Optionally add an error message to the chat
+      addMessage('Sorry, there was an error processing your message.', 'assistant')
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   return (
@@ -41,7 +66,7 @@ export default function ChatInterface() {
         </Box>
         
         <Box sx={{ p: 2, borderTop: '1px solid', borderColor: 'divider' }}>
-          <ChatInput onSendMessage={handleSendMessage} />
+          <ChatInput onSendMessage={handleSendMessage} isLoading={isLoading} />
         </Box>
       </Paper>
     </Box>
