@@ -1,8 +1,7 @@
 'use client';
 
-import { Box, Container, Grid, Typography } from '@mui/material';
+import { Box, Container, Grid, Typography, Link } from '@mui/material';
 import { BrainCog } from 'lucide-react';
-import Link from 'next/link';
 
 export default function LandingFooter() {
   return (
@@ -35,29 +34,59 @@ export default function LandingFooter() {
               <Link 
                 href="/terms" 
                 style={{ 
-                  fontSize: '1rem',
                   textDecoration: 'none'
                 }}
               >
-                Terms of Service
+                <Typography
+                  sx={{
+                    fontSize: '1rem',
+                    color: '#3b82f6',
+                    transition: 'color 0.2s',
+                    '&:hover': {
+                      color: '#2563eb'
+                    }
+                  }}
+                >
+                  Terms of Service
+                </Typography>
               </Link>
               <Link 
                 href="/privacy" 
                 style={{ 
-                  fontSize: '1rem',
                   textDecoration: 'none'
                 }}
               >
-                Privacy Policy
+                <Typography
+                  sx={{
+                    fontSize: '1rem',
+                    color: '#3b82f6',
+                    transition: 'color 0.2s',
+                    '&:hover': {
+                      color: '#2563eb'
+                    }
+                  }}
+                >
+                  Privacy Policy
+                </Typography>
               </Link>
               <Link 
                 href="/disclaimer" 
                 style={{ 
-                  fontSize: '1rem',
                   textDecoration: 'none'
                 }}
               >
-                Disclaimer
+                <Typography
+                  sx={{
+                    fontSize: '1rem',
+                    color: '#3b82f6',
+                    transition: 'color 0.2s',
+                    '&:hover': {
+                      color: '#2563eb'
+                    }
+                  }}
+                >
+                  Disclaimer
+                </Typography>
               </Link>
             </Box>
           </Grid>

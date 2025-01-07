@@ -1,6 +1,6 @@
 'use client';
 
-import { AppBar, Box, Button, Container, Toolbar, Typography } from '@mui/material';
+import { AppBar, Box, Button, Container, IconButton, Toolbar, Typography } from '@mui/material';
 import Link from 'next/link';
 import { useTheme } from 'next-themes';
 import { useAuth } from '@/contexts/auth-context';
@@ -8,9 +8,10 @@ import UserDropdown from '../auth/user-dropdown';
 import { useState } from 'react';
 import { AuthModal } from '../auth/auth-modal';
 import { BrainCog } from 'lucide-react';
+import { DarkMode, LightMode } from '@mui/icons-material';
 
 export default function LandingHeader() {
-  const { resolvedTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const { user } = useAuth();
   const [showAuthModal, setShowAuthModal] = useState(false);
 
@@ -36,18 +37,50 @@ export default function LandingHeader() {
           </Link>
 
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+            <Button
+              color="inherit"
+              onClick={() => {
+                const featuresSection = document.getElementById('features');
+                featuresSection?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              sx={{ 
+                textTransform: 'none',
+                color: resolvedTheme === 'light' ? '#1f2937' : '#e2e8f0',
+                '&:hover': {
+                  backgroundColor: 'transparent',
+                  color: resolvedTheme === 'light' ? '#3b82f6' : '#60a5fa',
+                }
+              }}
+            >
+              Features
+            </Button>
+            <Button
+              color="inherit"
+              onClick={() => {
+                const pricingSection = document.getElementById('pricing');
+                pricingSection?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              sx={{ 
+                textTransform: 'none',
+                color: resolvedTheme === 'light' ? '#1f2937' : '#e2e8f0',
+                '&:hover': {
+                  backgroundColor: 'transparent',
+                  color: resolvedTheme === 'light' ? '#3b82f6' : '#60a5fa',
+                }
+              }}
+            >
+              Pricing
+            </Button>
+            <IconButton 
+              onClick={() => setTheme(resolvedTheme === 'light' ? 'dark' : 'light')}
+              sx={{ 
+                color: resolvedTheme === 'light' ? '#1f2937' : '#e2e8f0',
+              }}
+            >
+              {resolvedTheme === 'light' ? <DarkMode /> : <LightMode />}
+            </IconButton>
             {user ? (
-              <>
-                <Button
-                  component={Link}
-                  href="/generator"
-                  variant="text"
-                  color="inherit"
-                >
-                  Generator
-                </Button>
-                <UserDropdown />
-              </>
+              <UserDropdown />
             ) : (
               <Button
                 variant="contained"

@@ -15,22 +15,16 @@ import {
   Divider,
   Alert,
 } from '@mui/material';
-import { useTheme } from 'next-themes';
 import PageHeader from '@/components/shared/page-header';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/auth-context';
 
 export default function SettingsPage() {
-  const { resolvedTheme, setTheme } = useTheme();
   const { user } = useAuth();
   const [emailNotifications, setEmailNotifications] = useState(
     user?.user_metadata?.email_notifications ?? true
   );
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
-
-  const handleThemeChange = () => {
-    setTheme(resolvedTheme === 'light' ? 'dark' : 'light');
-  };
 
   const handleNotificationChange = async () => {
     try {
@@ -74,27 +68,6 @@ export default function SettingsPage() {
 
         <Card>
           <CardContent>
-            <Typography variant="h6" gutterBottom>
-              Appearance
-            </Typography>
-            <List>
-              <ListItem>
-                <ListItemText 
-                  primary="Dark Mode" 
-                  secondary="Switch between light and dark themes"
-                />
-                <ListItemSecondaryAction>
-                  <Switch
-                    edge="end"
-                    checked={resolvedTheme === 'dark'}
-                    onChange={handleThemeChange}
-                  />
-                </ListItemSecondaryAction>
-              </ListItem>
-            </List>
-
-            <Divider sx={{ my: 3 }} />
-
             <Typography variant="h6" gutterBottom>
               Notifications
             </Typography>
