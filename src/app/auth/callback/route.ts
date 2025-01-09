@@ -96,24 +96,19 @@ export async function GET(request: Request) {
     console.log('Exchange Error:', error);
 
     if (!error) {
-      // Get the base URL from environment or fallback to request origin
-      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || requestUrl.origin;
-      
       // Ensure returnTo starts with a forward slash for proper URL construction
       const sanitizedReturnTo = returnTo.startsWith('/') ? returnTo : `/${returnTo}`;
       
-      console.log('Base URL:', baseUrl);
+      console.log('Origin:', requestUrl.origin);
       console.log('Sanitized ReturnTo:', sanitizedReturnTo);
       
-      // Construct the full redirect URL using the base URL
-      // This ensures we redirect to the correct domain in production
-      const redirectUrl = new URL(sanitizedReturnTo, baseUrl);
+      // Construct the full redirect URL using the request origin
+      const redirectUrl = new URL(sanitizedReturnTo, requestUrl.origin);
       return NextResponse.redirect(redirectUrl);
     }
   }
 
   // If something goes wrong (no code, error exchanging code),
-  // redirect to home page using the correct base URL
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || requestUrl.origin;
-  return NextResponse.redirect(new URL('/', baseUrl));
+  // redirect to home page
+  return NextResponse.redirect(new URL('/', requestUrl.origin));
 }
