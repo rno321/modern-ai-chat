@@ -37,12 +37,19 @@ export async function GET(request: Request) {
 
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
-      // Ensure returnTo starts with a forward slash and is on the same domain
+      // Get the base URL from the request
+      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || requestUrl.origin;
+      
+      // Ensure returnTo starts with a forward slash
       const sanitizedReturnTo = returnTo.startsWith('/') ? returnTo : `/${returnTo}`;
-      return NextResponse.redirect(new URL(sanitizedReturnTo, request.url));
+      
+      // Construct the full URL using the base URL
+      const redirectUrl = new URL(sanitizedReturnTo, baseUrl);
+      return NextResponse.redirect(redirectUrl);
     }
   }
 
   // Return to home page if something goes wrong
-  return NextResponse.redirect(new URL('/', request.url));
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || requestUrl.origin;
+  return NextResponse.redirect(new URL('/', baseUrl));
 }
