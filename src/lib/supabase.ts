@@ -13,14 +13,13 @@ export const supabase = createBrowserClient(supabaseUrl, supabaseAnonKey, {
     autoRefreshToken: true,
     detectSessionInUrl: true,
     persistSession: true,
-    // Use default browser storage
     storage: typeof window !== 'undefined' ? window.localStorage : undefined,
-    cookieOptions: {
-      name: 'sb-session',
-      path: '/',
-      sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production',
-      maxAge: 60 * 60 * 24 * 7, // 7 days
-    },
+  },
+  cookieOptions: {
+    name: 'sb-session',
+    path: '/',
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    maxAge: 60 * 60 * 24 * 7, // 7 days
   },
 });

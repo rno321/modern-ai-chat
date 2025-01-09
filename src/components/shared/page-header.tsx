@@ -1,7 +1,7 @@
 'use client';
 
-import { Box, Container, Typography, Breadcrumbs } from '@mui/material';
-import Link from 'next/link';
+import { Box, Container, Typography, Breadcrumbs, Link as MuiLink } from '@mui/material';
+import NextLink from 'next/link';
 import { useTheme } from 'next-themes';
 
 interface PageHeaderProps {
@@ -32,10 +32,11 @@ export default function PageHeader({ title, description, breadcrumbs }: PageHead
                   {crumb.label}
                 </Typography>
               ) : (
-                <Link
+                <MuiLink
                   key={crumb.label}
+                  component={NextLink}
                   href={crumb.href || '#'}
-                  style={{ 
+                  sx={{
                     color: 'inherit',
                     textDecoration: 'none',
                     '&:hover': {
@@ -44,7 +45,7 @@ export default function PageHeader({ title, description, breadcrumbs }: PageHead
                   }}
                 >
                   {crumb.label}
-                </Link>
+                </MuiLink>
               );
             })}
           </Breadcrumbs>
