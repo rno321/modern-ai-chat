@@ -43,6 +43,7 @@ create table public.messages (
   role text not null check (role in ('user', 'assistant')),            -- Message sender type
   content text not null,                                               -- Message content
   created_at timestamp with time zone default timezone('utc'::text, now()) not null,
+  updated_at timestamp with time zone default timezone('utc'::text, now()) not null,
   tokens_used integer                                                   -- Tracks token usage for AI responses
 );
 
@@ -107,6 +108,16 @@ create policy "Users can insert messages to own chats"
     )
   );
 
+create policy "Users can update messages in own chats"
+  on public.messages for update
+  using (
+    exists (
+      select 1 from public.chats
+      where chats.id = messages.chat_id
+      and chats.user_id = auth.uid()
+    )
+  );
+
 -- Database Functions
 -- Automatically update the updated_at timestamp when records are modified
 create or replace function public.handle_updated_at()
@@ -129,6 +140,11 @@ create trigger handle_updated_at
 
 create trigger handle_updated_at
   before update on public.chats
+  for each row
+  execute function public.handle_updated_at();
+
+create trigger handle_updated_at
+  before update on public.messages
   for each row
   execute function public.handle_updated_at();
 
